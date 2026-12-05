@@ -1,34 +1,25 @@
-# My Creations
+# Unexpected Studio — GitHub Pages
 
-A responsive multi-page static website for GitHub Pages.
+A static portfolio website for Build Logic creations. All files are in the repository root so they can be uploaded individually through GitHub's web interface.
 
-## Preview locally
-Open `index.html` in a browser. For a local server, run:
-`python -m http.server 8000`
-Then visit `http://localhost:8000`.
+## Upload to GitHub without folders
+1. Extract this ZIP on your computer.
+2. Open your GitHub repository.
+3. Choose **Add file → Upload files**.
+4. Open the extracted `my-creations` folder on your computer and select **all files inside it** (not the folder itself).
+5. Drag the selected files into GitHub's upload area, then commit the changes to `main`.
+6. In **Settings → Pages**, use **Deploy from a branch**, branch `main`, folder `/ (root)`.
 
-## Publish with GitHub Pages
-1. Create a GitHub repository named `my-creations`.
-2. Upload the contents of this folder to the repository root (not the enclosing folder).
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then Save.
-6. Wait for GitHub Pages to publish the site.
+The repository root should contain `index.html`, `style.css`, `main.js`, and the other HTML/JS files. Do not put them inside a nested folder.
 
 ## Add screenshots
-1. Create a folder such as `assets/creations/visville/`.
-2. Put screenshots in that folder.
-3. In `js/creations-data.js`, add an `images` array to the matching project object, e.g.:
-   `"images": ["assets/creations/visville/screenshot-1.png", "assets/creations/visville/screenshot-2.png"]`
-4. Open that project's detail page. The thumbnail gallery and lightbox will appear automatically.
+Put screenshot files in the repository root too. Then edit `creations-data.js` and add their filenames to the relevant project's `images` array. Example:
 
-## Edit project details
-Edit `js/creations-data.js`. Each item has an ID, title, category, description, and optional credit, featured, newest, and isBLGT fields.
-The gallery order uses `dateOrder`; higher values appear first in Newest first.
+`images: ['visville-1.png', 'visville-2.png']`
+
+Use exact filenames, including capitalization and extension. Commit the updated files. The detail page will display the screenshots and provide a lightbox viewer.
 
 ## Notes
-- The four featured projects are manually selected in the data file.
-- The three BLGT versions are separate gallery entries and also appear on the BLGT page.
-- Projects with unknown ownership are not automatically credited to UnexpectedGuest.
-- `creation.html?id=project-id` is the reusable detail-page template; each project has its own link and page content.
-- Google Fonts are loaded from Google Fonts; the site falls back to system fonts if unavailable.
+- The featured projects are controlled by `FEATURED_IDS` in `creations-data.js`.
+- The gallery's newest/oldest ordering currently follows the supplied inventory sequence (`dateOrder`). Adjust those numbers if the actual chronology differs.
+- Ownership is only stated where it was supplied; unspecified credits are not invented.
